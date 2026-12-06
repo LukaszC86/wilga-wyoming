@@ -18,6 +18,7 @@ jobs:
           awk -v v="$version" '
             $0 ~ "^## \\[" v "\\]" {found=1; next}
             found && /^## \[/ {exit}
+            found && /^\[[^]]+\]: / {exit}
             found {print}
           ' CHANGELOG.md > notes.md
           test -s notes.md || { echo "No CHANGELOG.md section for $version"; exit 1; }
