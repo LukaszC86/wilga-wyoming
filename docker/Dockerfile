@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE NOTICE.md ./
 COPY wilga_wyoming ./wilga_wyoming
@@ -7,7 +7,7 @@ RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir --upgrade pip \
     && /opt/venv/bin/pip install --no-cache-dir .
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="wilga-wyoming" \
       org.opencontainers.image.description="Wyoming protocol TTS server for the Wilga Polish/English voice model" \
