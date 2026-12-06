@@ -8,6 +8,10 @@ updates:
     directory: /docker
     schedule:
       interval: weekly
+    ignore:
+      # stay on the Python minor version until onnxruntime ships wheels for the next one
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
