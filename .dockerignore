@@ -1,0 +1,9 @@
+.git
+.github
+.venv
+venv
+tests
+assets
+data
+**/__pycache__
+*.wav

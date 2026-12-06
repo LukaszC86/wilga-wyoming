@@ -1,0 +1,26 @@
+# Home Assistant running with network_mode: host  ->  automatic discovery works.
+services:
+  wilga-wyoming:
+    image: ghcr.io/lukaszc86/wilga-wyoming:latest
+    container_name: wilga-wyoming
+    restart: unless-stopped
+    network_mode: host            # needed for zeroconf (mDNS) discovery
+    environment:
+      - WILGA_VOICE=dorota        # default voice
+      - WILGA_THREADS=4
+      # - WILGA_ZEROCONF_HOST=192.168.1.250   # only if the wrong IP is announced
+    volumes:
+      - ./wilga-data:/data        # downloaded models (about 50 MB)
+    mem_limit: 512m
+
+# Home Assistant in a bridge network: no discovery, add the integration by hand
+# (host: wilga-wyoming, port: 10200).
+#
+#  wilga-wyoming:
+#    image: ghcr.io/lukaszc86/wilga-wyoming:latest
+#    restart: unless-stopped
+#    environment:
+#      - WILGA_NO_ZEROCONF=1
+#    volumes:
+#      - ./wilga-data:/data
+#    networks: [your_home_assistant_network]
